@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HashtagPro — Générateur de hashtags pour Reels, TikTok &amp; Shorts</title>
+<meta name="description" content="HashtagPro : tape ton sujet, choisis ta niche, obtiens 15 hashtags pertinents pour tes Reels, TikTok et Shorts. Gratuit, sans compte, 100% dans ton navigateur.">
+<meta property="og:title" content="HashtagPro — 15 hashtags pertinents en 3 secondes">
+<meta property="og:description" content="Gratuit, sans compte, en français et en anglais. Pour Reels, TikTok & Shorts.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><strong># HashtagPro</strong><span class="badge">gratuit · sans compte</span></div>
+  <div class="lang-switch" role="group" aria-label="Langue">
+    <button id="btn-fr" class="lang-btn active" type="button">FR</button>
+    <button id="btn-en" class="lang-btn" type="button">EN</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 data-i18n="hero_title">Tes hashtags, en 3 secondes.</h1>
+    <p class="subtitle" data-i18n="hero_sub">Tu tapes ton sujet, tu choisis ta niche, HashtagPro te donne 15 hashtags pertinents à copier. Fini les hashtags au hasard.</p>
+    <p class="privacy" data-i18n="privacy">Aucune donnée envoyée. Tout se passe dans ton navigateur.</p>
+  </section>
+
+  <section class="card form-card">
+    <div class="field">
+      <label for="topic" data-i18n="label_topic">Ton sujet *</label>
+      <input id="topic" type="text" placeholder="ex : la cuisine healthy, le montage vidéo, le fitness..." autocomplete="off" maxlength="120">
+      <p class="hint" data-i18n="hint_topic">Exemples : « le montage vidéo », « la cuisine healthy », « vendre sur Etsy »</p>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="niche" data-i18n="label_niche">Niche</label>
+        <select id="niche">
+          <option value="video">🎬 Création vidéo</option>
+          <option value="cuisine">🍳 Cuisine</option>
+          <option value="fitness">💪 Fitness</option>
+          <option value="voyage">✈️ Voyage</option>
+          <option value="beaute">💄 Beauté</option>
+          <option value="mode">👗 Mode</option>
+          <option value="business">💼 Business</option>
+          <option value="musique">🎵 Musique</option>
+          <option value="tech">💻 Tech</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="lang-note">🌍 Langue</label>
+        <select id="lang-note" disabled>
+          <option>FR / EN — avec le bouton en haut</option>
+        </select>
+      </div>
+    </div>
+    <p id="error" class="error" hidden></p>
+    <div class="actions">
+      <button id="generate" class="btn-primary" type="button" data-i18n="btn_generate">Générer 15 hashtags</button>
+      <button id="surprise" class="btn-secondary" type="button" data-i18n="btn_surprise">Surprends-moi</button>
+      <button id="copy-all" class="btn-secondary" type="button" data-i18n="btn_copy_all" disabled>Tout copier</button>
+      <button id="export-txt" class="btn-secondary" type="button" data-i18n="btn_export" disabled>Exporter .txt</button>
+    </div>
+  </section>
+
+  <section class="results-head">
+    <h2><span data-i18n="results_title">Tes hashtags</span> <span class="count" id="count">0</span></h2>
+    <p class="results-hint" data-i18n="results_hint">Clique sur un hashtag pour le copier. ★ pour le garder en favori.</p>
+  </section>
+
+  <section id="results" class="results" aria-live="polite">
+    <div class="empty">
+      <div class="empty-emoji">#️⃣</div>
+      <p><strong data-i18n="empty_title">Essaie maintenant :</strong></p>
+      <p data-i18n="empty_text">Sujet : « le montage vidéo » + Niche : Création vidéo → 15 hashtags prêts à coller sous ton Reel.</p>
+      <button id="try-example" class="btn-secondary" type="button" data-i18n="btn_example">Tester l'exemple</button>
+    </div>
+  </section>
+
+  <section class="card how">
+    <h2 data-i18n="how_title">Comment ça marche ?</h2>
+    <ol>
+      <li data-i18n="how_1">1. Écris ton sujet en quelques mots.</li>
+      <li data-i18n="how_2">2. Choisis ta niche et ta langue.</li>
+      <li data-i18n="how_3">3. Copie tes hashtags préférés et colle-les sous ta vidéo.</li>
+    </ol>
+    <p class="tip" data-i18n="tip">Astuce : mélange des hashtags populaires, de niche et de communauté. Les hashtags de niche touchent les bonnes personnes, même sans être les plus gros.</p>
+  </section>
+
+  <footer class="footer">
+    <p><strong>HashtagPro</strong> — <span data-i18n="footer_free">outil gratuit et open source, licence MIT.</span><br>
+    <span data-i18n="footer_made">Fait pour les créateurs, par un créateur.</span></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
